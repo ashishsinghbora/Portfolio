@@ -1,119 +1,185 @@
-# ⚡ ASHISH_OS v1.0.0 — Dark-Mode Terminal OS & Engineering Portfolio
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/OS-ASHISH_OS_v1.0.0-00f0ff?style=for-the-badge&logo=gnubash&logoColor=black" alt="OS" />
-  <img src="https://img.shields.io/badge/Node-pantnagar.node-00ff66?style=for-the-badge&logo=linux&logoColor=black" alt="Node" />
-  <img src="https://img.shields.io/badge/Next.js-16_(App_Router)-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Security_Tests-26%2F26_Passing-emerald?style=for-the-badge&logo=shieldcheck&logoColor=white" alt="Tests" />
-</p>
+# ASHISH_OS
 
+**Interactive terminal-style engineering portfolio built with Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-00f0ff?style=flat-square)](LICENSE)
+[![CI](https://github.com/ashishsinghbora/Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ashishsinghbora/Portfolio/actions/workflows/ci.yml)
+[![Deploy](https://github.com/ashishsinghbora/Portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/ashishsinghbora/Portfolio/actions/workflows/deploy.yml)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.2-61dafb?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+
+[Live Site](https://ashishsinghbora.github.io/Portfolio/) • [Commands](#interactive-commands) • [Architecture](#architecture) • [Testing](#testing--verification) • [Security](#security)
+
+</div>
+
+---
+
+## Overview
+
+**ASHISH_OS** is the source code for Ashish Singh Bora's personal portfolio site. Rather than a conventional scrolling resume, it presents projects, skills, system metadata, and photography through an interactive TTY0 terminal shell with a hybrid GUI dock.
+
+---
+
+## Key Features
+
+- **Terminal Shell (`Terminal.tsx`):** Custom command parser, tab auto-completion, command history navigation (`↑` / `↓`), and input sanitization.
+- **Dual Mode:** Switch between fullscreen TTY0 CLI mode and hybrid desktop components (`TopBar`, `QuickDock`, `SystemTelemetryWidget`).
+- **Virtual Filesystem (`src/data/filesystem.ts`):** Browse project entries (`src/data/projects.ts`) and technical skills (`src/data/skills.ts`), opening rich case-study modals (`CaseStudyModal.tsx`).
+- **Live Themes:** Switch between `cyber`, `matrix`, `dracula`, and `nord` palettes with `localStorage` persistence.
+- **Visual Effects & Audio:** Optional Matrix rain canvas (`MatrixRainCanvas.tsx`), animated boot sequence (`BootSequence.tsx`), and Web Audio API sound synthesizer (`src/utils/sound.ts`) with no external audio assets.
+- **Visual Archive:** Photography viewer (`PhotographyViewer.tsx`).
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Page["src/app/page.tsx\n(Next.js App Router)"] --> Boot["BootSequence.tsx"]
+    Page --> TopBar["TopBar.tsx & QuickDock.tsx"]
+    Page --> Terminal["Terminal.tsx\n(Command Parser & History)"]
+    Page --> Matrix["MatrixRainCanvas.tsx"]
+
+    Terminal --> Sanitizer["src/utils/security.ts\n(Input Sanitization)"]
+    Terminal --> Sound["src/utils/sound.ts\n(Web Audio Synthesizer)"]
+    Terminal --> FS["src/data/filesystem.ts\n& projects.ts / skills.ts"]
+
+    Terminal --> Neofetch["NeofetchCard.tsx"]
+    Terminal --> Dir["ProjectDirectoryTable.tsx"]
+    Terminal --> Skills["SkillsMatrix.tsx"]
+    Terminal --> Contact["ContactCard.tsx"]
+    Terminal --> Photo["PhotographyViewer.tsx"]
+    Dir --> Modal["CaseStudyModal.tsx"]
 ```
-    _    ____  _   _ ___ ____  _   _     ___  ____  
-   / \  / ___|| | | |_ _/ ___|| | | |   / _ \/ ___| 
-  / _ \ \___ \| |_| || |\___ \| |_| |  | | | \___ \ 
- / ___ \ ___) |  _  || | ___) |  _  |  | |_| |___) |
-/_/   \_\____/|_| |_|___|____/|_| |_|   \___/|____/ 
-                                                    
-             [ ASHISH SINGH BORA - TTY0 SESSION ]
+
+---
+
+## Technology Stack
+
+| Layer | Technology | Implementation |
+| :--- | :--- | :--- |
+| Framework | Next.js `^16.5.3` (App Router) | Static/prerendered portfolio routes |
+| UI Library | React `^19.2.8` | Interactive terminal and modal components |
+| Language | TypeScript `^7.0.2` | Strict typechecking |
+| Styling | Tailwind CSS `^4.3.3`, `@tailwindcss/postcss` | Theme CSS variables (`globals.css`) |
+| Motion & Icons | Framer Motion `^13.1.1`, Lucide React `^1.34.0` | Boot logs, modal transitions, UI icons |
+| Unit Tests | Vitest `^4.1.11`, Testing Library, jsdom `^30.0.1` | 4 unit test suites in `src/tests/` |
+| E2E Tests | Playwright `^1.62.1` | Browser verification in `e2e/` |
+| CI / Deploy | GitHub Actions (`ci.yml`, `deploy.yml`) | Node 24 test + build pipeline & deployment |
+
+---
+
+## Project Structure
+
+```text
+Portfolio/
+├── .github/workflows/
+│   ├── ci.yml                  # Vitest + Next.js production build (Node 24)
+│   └── deploy.yml              # GitHub Pages deployment
+├── e2e/                        # Playwright end-to-end tests
+├── public/                     # Static public assets
+├── src/
+│   ├── app/                    # globals.css, layout.tsx, page.tsx
+│   ├── components/             # Terminal, BootSequence, CaseStudyModal, ContactCard,
+│   │                           # MatrixRainCanvas, NeofetchCard, PhotographyViewer,
+│   │                           # ProjectDirectoryTable, QuickDock, SkillsMatrix,
+│   │                           # SystemTelemetryWidget, TopBar, Icons
+│   ├── data/                   # filesystem.ts, projects.ts, skills.ts
+│   ├── tests/                  # commandParser, historyNavigation, security, themePersistence
+│   ├── types/index.ts          # Shared TypeScript interfaces
+│   └── utils/                  # security.ts, sound.ts
+├── next.config.ts
+├── playwright.config.ts
+├── vitest.config.ts
+└── package.json
 ```
 
-An interactive, high-performance web terminal operating system and engineering portfolio inspired by `zui.ooo`, engineered by **Ashish Singh Bora** from **Pantnagar, Uttarakhand, India**.
-
 ---
 
-## 🌟 Key Features
+## Installation & Quick Start
 
-- **TTY0 Terminal Shell**: Custom command parsing engine with tab auto-completion, command history traversal (`↑` / `↓`), and sanitized arguments.
-- **Dual-Mode Experience**: Toggle seamlessly between pure **TTY0 Fullscreen CLI** and **Hybrid Desktop GUI**.
-- **Interactive Filesystem (`/projects/`)**: Live directory index rendering case study modals, performance benchmark telemetry, and ASCII architecture diagrams.
-- **Synthesized Web Audio FX**: Zero-dependency Web Audio API synthesizer for tactile keystrokes, modal transitions, and command chimes.
-- **Live Theme Palette Swapping**: Instant switching between `cyber`, `matrix`, `dracula`, and `nord` with persistent `localStorage` synchronization.
-- **Monochrome Visual Archive**: Interactive photography viewer with real-time EXIF extraction (Aperture, Shutter, ISO, Focal Length).
-- **Security-First Architecture**: Input sanitization, path traversal mitigation, strict CSP, HSTS, and 26 automated unit/E2E tests.
+### Prerequisites
+- Node.js 24+ (matches `.github/workflows/ci.yml`)
+- npm
 
----
+### Local Development
 
-## 🚀 Interactive Commands
-
-| Command | Description |
-|---|---|
-| `help` | Display manual with command usage and shortcuts |
-| `whoami` | Print identity credentials, node origin, location, and bio |
-| `ls -la /projects/` | Render interactive filesystem table with clickable project inspectors |
-| `cat <filename>` | Read file contents or render project specifications directly |
-| `open <filename>` | Launch deep case study modal with architecture charts and metrics |
-| `skills` | Interactive technical capability matrix across 5 core engineering domains |
-| `fetch` / `neofetch` | System telemetry, kernel info, uptime, memory bar, and palette preview |
-| `theme <name>` | Live swap theme (`cyber` \| `matrix` \| `dracula` \| `nord`) |
-| `contact` | Interactive RFC-822 transmission packet dispatcher and mail endpoint |
-| `matrix` | Toggle 60 FPS digital rain background canvas overlay |
-| `audio` | Toggle Web Audio API synthesized tactile sound FX |
-| `gui` / `mode` | Switch between fullscreen TTY0 terminal and hybrid windowed OS |
-| `sudo` | Secret privilege check easter egg |
-| `reboot` | Re-run animated hardware memory checks and boot sequence |
-
----
-
-## 📦 Pre-Loaded Virtual Projects
-
-1. **`AI_AGENT_CORE.sys`** (24.8kb / 2026): Autonomous AI Agent runtime featuring structured tool calling, dynamic memory stores, and API orchestration.
-2. **`SECURITY_AUDIT.sec`** (18.2kb / 2026): Automated smart contract vulnerability scanner and security assessment engine for decentralized protocols.
-3. **`CAMPUS_PORTAL_BOT.app`** (12.4kb / 2026): Headless browser-automated Telegram bot built with Playwright and Python for real-time academic scraping.
-4. **`NEURAL_VISION.ai`** (31.0kb / 2025): Computer vision pipeline for visual inspection, edge intelligence, and object classification.
-5. **`MONOCHROME_ARCHIVE.raw`** (54.2kb / 2024-2026): Interactive photography gallery featuring low-latency image lazy-loading, EXIF data viewer, and visual design layout.
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-- **Core**: Next.js 16 (App Router), TypeScript (Strict)
-- **Styling**: Tailwind CSS + CSS Variables for dynamic live palette swapping
-- **Animations**: Framer Motion (staggered boot logs, spring modals)
-- **Icons**: Lucide React + Custom SVG precision icons
-- **Audio**: Web Audio API Synthesizer (Zero asset overhead)
-- **Testing**: Vitest, React Testing Library, JSDOM, Playwright
-
----
-
-## 🧪 Testing & Verification
-
-Run the test suite:
 ```bash
-# Run unit & security tests (26 passing tests)
-npm run test
-
-# Run interactive test watcher
-npm run test:watch
-
-# Run Playwright end-to-end tests
-npm run test:e2e
-```
-
----
-
-## 💻 Local Development
-
-```bash
-# 1. Clone repository
 git clone https://github.com/ashishsinghbora/Portfolio.git
-
-# 2. Install dependencies
-npm install
-
-# 3. Start development server
+cd Portfolio
+npm ci
 npm run dev
 ```
 
-Visit `http://localhost:3000` to interact with `ASHISH_OS`.
+Open `http://localhost:3000`.
+
+### Build & Lint
+
+```bash
+npm run build
+npm run start
+npm run lint
+```
 
 ---
 
-## 📬 Contact & Channels
+## Interactive Commands
 
-- **Engineer**: Ashish Singh Bora
-- **Location**: Pantnagar, Udham Singh Nagar, Uttarakhand, India
-- **Node**: `pantnagar.node`
-- **Email**: [mr.ashishsinghbora@gmail.com](mailto:mr.ashishsinghbora@gmail.com)
-- **GitHub**: [github.com/ashishsinghbora](https://github.com/ashishsinghbora)
-- **License**: MIT
+| Command | Description |
+| :--- | :--- |
+| `help` | Display manual with command usage and shortcuts |
+| `whoami` | Print identity details, node origin, and bio |
+| `ls -la /projects/` | Render interactive virtual project directory |
+| `cat <filename>` | Inspect file contents or project specification |
+| `open <filename>` | Open detailed case-study modal |
+| `skills` | Show technical capability matrix |
+| `fetch` / `neofetch` | Display system telemetry summary and palette preview |
+| `theme <name>` | Switch palette (`cyber` \| `matrix` \| `dracula` \| `nord`) |
+| `contact` | Show contact card and transmission interface |
+| `matrix` | Toggle Matrix rain canvas overlay |
+| `audio` | Toggle Web Audio synthesized sound FX |
+| `gui` / `mode` | Switch between fullscreen terminal and hybrid UI |
+| `sudo` | Privilege check easter egg |
+| `reboot` | Re-run boot animation sequence |
+
+---
+
+## Testing & Verification
+
+```bash
+# Unit & security tests (Vitest)
+npm test
+
+# Interactive watch mode
+npm run test:watch
+
+# Playwright end-to-end tests
+npm run test:e2e
+```
+
+Verified locally: 4/4 Vitest test files (26/26 tests) passing and `next build` compiling cleanly on Next.js 16.5.3.
+
+---
+
+## Deployment
+
+Deployment runs automatically via `.github/workflows/deploy.yml` on pushes to `main`. Verify `next.config.ts` matches your target base path if hosting under a different repository name.
+
+---
+
+## Security
+
+- Client-side input sanitization and path traversal checks live in `src/utils/security.ts` and are covered by `src/tests/security.test.ts`.
+- Dependencies are pinned via `package-lock.json`; Vite (`8.4.5`) / Rolldown (`1.5.1`) and Next.js (`16.5.3`) are updated past critical advisories.
+- No server-side secrets or database credentials are required for the static portfolio.
+
+---
+
+## Contributing & License
+
+Pull requests and issue reports are welcome at [github.com/ashishsinghbora/Portfolio](https://github.com/ashishsinghbora/Portfolio/issues).
+
+Licensed under the [MIT License](LICENSE).
